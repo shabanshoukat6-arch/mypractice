@@ -627,3 +627,170 @@ while left <= right:
 
 else:
     print("Element not found")
+
+
+# Q16.  Prime number check
+
+num = int(input("Enter a number: "))
+
+is_prime = True
+
+if num < 2:
+    is_prime = False
+
+for i in range(2,num):
+
+    if num % i == 0:
+
+        is_prime = False
+
+        break
+
+if is_prime:
+    print(f"{num} is a prime number")
+else:
+    print(f"{num} is not a prime number")
+
+
+# Q17.  Fibonacci series
+
+terms = 10
+
+a = 0
+b = 1
+
+for i in range(terms):
+
+    print(a,end=" ")
+
+    a , b = b , a+b
+
+print()
+
+
+# Q18.  GCD of two numbers
+
+x = 36
+y = 60
+
+gcd = 1
+
+for i in range(1, min(x,y) + 1):
+
+    if x % i == 0 and y % i == 0:
+
+        gcd = i
+
+print(f"The GCD of {x} and {y} is {gcd}")
+
+
+# Q19.  Remove duplicates from a list (without using set())
+
+my_list = [1,2,2,3,4,4,5,6,6,6,7]
+
+unique_list = []
+
+for i in my_list:
+
+    if i not in unique_list:
+
+        unique_list.append(i)
+
+print("List after removing duplicates:", unique_list)
+
+
+# Q20.  Count words in a sentence
+
+sentence = "the quick brown fox jumps over the lazy dog the fox ran away"
+
+words = sentence.split()
+
+word_count = {}
+
+for w in words:
+
+    if w in word_count:
+        word_count[w] += 1
+    else:
+        word_count[w] = 1
+
+print(word_count)
+
+
+# ================================= Question 27 – Library Management System ============================================
+
+
+class Library:
+
+    def __init__(self,book_name,author,total_copies):
+
+        self.book_name = book_name
+
+        self.author = author
+
+        self.__total_copies = total_copies
+
+        self.__issued_copies = 0
+
+    def issue_book(self):
+
+        if self.__issued_copies < self.__total_copies:
+
+            self.__issued_copies += 1
+
+            print(f"{self.book_name} has been issued. ")
+
+        else:
+
+            print("No copies available right now")
+
+    def return_book(self):
+
+        if self.__issued_copies > 0:
+
+            self.__issued_copies -= 1
+
+            print(f"{self.book_name} has been returned. ")
+
+        else:
+
+            print("No book was issued")
+
+    def available_copies(self):
+
+        return self.__total_copies - self.__issued_copies
+
+
+lib = Library("Python Crash Course","Eric Matthes",3)
+
+lib.issue_book()
+
+lib.issue_book()
+
+print(lib.available_copies())
+
+lib.return_book()
+
+print(lib.available_copies())
+
+
+# linear search
+
+arr = [4, 9, 1, 7, 15, 3]
+
+target = 7
+
+found_index = -1
+
+for i in range(len(arr)):
+
+    if arr[i] == target:
+
+        found_index = i
+
+        break
+
+if found_index != -1:
+    print("Element found at index:", found_index)
+else:
+    print("Element not found")
